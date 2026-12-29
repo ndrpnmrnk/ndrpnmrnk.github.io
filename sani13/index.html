@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moved</title><meta name="robots" content="noindex,nofollow">
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#07050c;color:#f1e6cb;font:18px/1.5 system-ui,sans-serif;text-align:center}a{color:#ffd98a}</style></head><body><p>Игра переехала · The game has moved<br><a id="a" href="https://burn-bright.pages.dev/">burn-bright.pages.dev</a></p>
+<script>
+// Старый адрес игры. Прогресс лежит в браузере и привязан к адресу, поэтому забираем его и передаём новому сайту в конце ссылки (на сервер эта часть не уходит). Принимает src/core/move37.js в игре
+(function () {
+  var H = 'https://burn-bright.pages.dev/', q = new URLSearchParams(location.search), d = '';
+  q.delete('u'); q.delete('f');
+  try {
+    var o = {};
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf('sani_') === 0) o[k] = localStorage.getItem(k); }
+    var up = function () { var b = new TextEncoder().encode(JSON.stringify(o)), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); };
+    d = up(); if (d.length > 400000) { delete o.sani_run; d = up(); }
+    d = o.sani_meta ? '#mv37=' + d : '';
+  } catch (e) { d = ''; }
+  // вернулись со входа через Discord на старый адрес: ключ идёт дальше как есть
+  if (/[#&](token|autherr)=/.test(location.hash)) d = '';
+  var u = H + (q.toString() ? '?' + q : '') + d;
+  document.getElementById('a').href = u; location.replace(u);
+})();
+</script></body></html>
